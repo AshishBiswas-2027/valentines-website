@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f0 25%, #fff0f5 50%, #ffe8f0 75%, #fff5f8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 105, 180, 0.6);
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 182, 193, 0.5);
+            pointer-events: none;
+            z-index: 9998;
+            animation: fadeOut 0.5s ease forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(1.5);
+            }
+        }
+
+        /* Floating Hearts Background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float-up 8s infinite ease-in;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.3;
+            }
+
+            90% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Section Styles */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            animation: scaleIn 0.8s ease;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #d63384;
+            margin-bottom: 40px;
+            font-weight: 300;
+            animation: slideUp 1s ease 0.3s backwards;
+        }
+
+        .hero-btn {
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: white;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            animation: slideUp 1s ease 0.5s backwards;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+        }
+
+        /* Middle Section */
+        .middle {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .middle h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #ff69b4;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .changing-text {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #d63384;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .text-item {
+            animation: textFade 2s ease-in-out;
+        }
+
+        @keyframes textFade {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            20%,
+            80% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Love Letter Section */
+        .love-letter {
+            margin-top: 60px;
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.2);
+            position: relative;
+        }
+
+        .love-letter::before {
+            content: '💌';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+        }
+
+        .love-letter h3 {
+            font-size: 1.5rem;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .love-letter textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 20px;
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: #555;
+            resize: vertical;
+            background: rgba(255, 250, 250, 0.5);
+            line-height: 1.8;
+            transition: all 0.3s ease;
+        }
+
+        .love-letter textarea:focus {
+            outline: none;
+            border-color: #ff69b4;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.2);
+        }
+
+        .love-letter textarea::placeholder {
+            color: #d63384;
+            opacity: 0.5;
+            font-style: italic;
+        }
+
+        /* Final Section */
+        .final {
+            text-align: center;
+        }
+
+        .final h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #ff69b4;
+            margin-bottom: 60px;
+            font-weight: 600;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 80px;
+        }
+
+        .choice-btn {
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+        }
+
+        .no-btn {
+            background: #e0e0e0;
+            color: #666;
+            position: absolute;
+        }
+
+        /* Success Message */
+        .success-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff69b4, #ff1493, #ff69b4);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-message.show {
+            display: flex;
+        }
+
+        .success-message h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: white;
+            margin-bottom: 20px;
+            animation: scaleIn 0.8s ease;
+        }
+
+        .success-message p {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            color: white;
+            animation: slideUp 1s ease 0.3s backwards;
+        }
+
+        /* Celebration Hearts */
+        .celebration-heart {
+            position: fixed;
+            font-size: 40px;
+            pointer-events: none;
+            animation: celebrate 3s ease forwards;
+            z-index: 1001;
+        }
+
+        @keyframes celebrate {
+            0% {
+                transform: translateY(0) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .button-container {
+                gap: 20px;
+                padding: 0 20px;
+            }
+
+            .choice-btn {
+                padding: 15px 40px;
+                font-size: 1.1rem;
+            }
+
+            .love-letter {
+                padding: 30px 20px;
+                margin-top: 40px;
+            }
+
+            body {
+                cursor: auto;
+            }
+
+            .cursor,
+            .cursor-trail {
+                display: none;
+            }
+        }
+
+        /* Hide default cursor on desktop */
+        @media (min-width: 769px) {
+            * {
+                cursor: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Hi ❤️</h1>
+        <p>I made something for you.</p>
+        <button class="hero-btn" onclick="scrollToNext()">Open it</button>
+    </section>
+
+    <!-- Middle Section -->
+    <section class="middle">
+        <h2>Things I Like About You</h2>
+        <div class="changing-text" id="changingText"></div>
+
+        <div class="love-letter">
+            <h3>A Note For You</h3>
+            <textarea placeholder="Dear pucchi singh, jyada lamba chauda nahi likhege kyu k kya pata kya ho jayega sala iska bahar wahar nikal jaayega . Just writing this to let you know don't ever doubt yourseld , you are a very good person aur sala pata v nahi chala k ek saal ho gaya aise hi aur b paar ho jayega bina pata chale nahi pata logo ka kaise nahi chalta . Aur jo bhi problems aayega we'll face it together . Emojis nahi daal sakte yaar (sobbing emoji). Finally I love you and don't ever doubt it and thanks for coping up with me (pucchi wala emoji)"></textarea>
+        </div>
+    </section>
+
+    <!-- Final Section -->
+    <section class="final">
+        <h2>Will you be my Valentine?</h2>
+        <div class="button-container" id="buttonContainer">
+            <button class="choice-btn yes-btn" id="yesBtn" onclick="handleYes()">YES ❤️</button>
+            <button class="choice-btn no-btn" id="noBtn">NO 😐</button>
+        </div>
+    </section>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <h1>I knew it 😌</h1>
+        <p>Happy Valentine's Day ❤️</p>
+    </div>
+
+    <script>
+        // Changing Text Animation
+        const texts = [
+            "Your smile",
+            "Your energy",
+            "The way you care",
+            "The way you laugh",
+            "Just you"
+        ];
+
+        let currentIndex = 0;
+        const changingTextEl = document.getElementById('changingText');
+
+        function changeText() {
+            const span = document.createElement('span');
+            span.className = 'text-item';
+            span.textContent = texts[currentIndex];
+            changingTextEl.innerHTML = '';
+            changingTextEl.appendChild(span);
+            currentIndex = (currentIndex + 1) % texts.length;
+        }
+
+        changeText();
+        setInterval(changeText, 2000);
+
+        // Scroll Function
+        function scrollToNext() {
+            const sections = document.querySelectorAll('section');
+            sections[1].scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Floating Hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('floatingHearts').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        for (let i = 0; i < 15; i++) {
+            createFloatingHeart();
+        }
+
+        setInterval(createFloatingHeart, 2000);
+
+        // NO Button Movement
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const buttonContainer = document.getElementById('buttonContainer');
+        let yesScale = 1;
+        let hoverCount = 0;
+
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton);
+
+        function moveNoButton(e) {
+            e.preventDefault();
+            const container = buttonContainer.getBoundingClientRect();
+            const btn = noBtn.getBoundingClientRect();
+
+            const maxX = window.innerWidth - btn.width - 40;
+            const maxY = window.innerHeight - btn.height - 40;
+
+            const randomX = Math.max(20, Math.min(maxX, Math.random() * maxX));
+            const randomY = Math.max(20, Math.min(maxY, Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            hoverCount++;
+            yesScale += 0.1;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        // YES Button Handler
+        function handleYes() {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    createCelebrationHeart();
+                }, i * 100);
+            }
+        }
+
+        function createCelebrationHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'celebration-heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '100%';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        let mouseX = 0;
+        let mouseY = 0;
+        let cursorX = 0;
+        let cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            if (Math.random() > 0.8) {
+                createCursorTrail(e.clientX, e.clientY);
+            }
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.2;
+            cursorY += (mouseY - cursorY) * 0.2;
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+
+        animateCursor();
+
+        function createCursorTrail(x, y) {
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            document.body.appendChild(trail);
+
+            setTimeout(() => {
+                trail.remove();
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>
